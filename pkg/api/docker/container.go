@@ -125,9 +125,10 @@ type ContainerGetResponse struct {
 }
 
 // ContainerDeleteRequest removes a container by name.
-// Name is quoted like start/stop. Force is sent as a JSON boolean string
-// (json.dumps style) which is what the community Python client uses.
+// DSM requires preserve_profile even when false. True resets the container
+// while keeping its profile instead of removing it.
 type ContainerDeleteRequest struct {
-	Name  string `url:"name,quoted"`
-	Force bool   `url:"force"`
+	Name            string `url:"name,quoted"`
+	Force           bool   `url:"force"`
+	PreserveProfile bool   `url:"preserve_profile"`
 }
